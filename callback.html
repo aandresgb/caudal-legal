@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Volviendo a Caudal…</title>
+    <!--
+      Puente HTTPS para Open Banking: Enable Banking solo admite URL de retorno https, y Caudal se
+      ejecuta en local (http://localhost:3000). Esta página reenvía al instante la respuesta del banco
+      a Caudal en este mismo ordenador. Solo pasan code, state, error y error_description, y el destino
+      es fijo (no se puede usar para redirigir a otro sitio). El code caduca en minutos y solo puede
+      canjearlo quien tenga la clave privada de la aplicación.
+    -->
+    <style>
+      :root {
+        --bg: #f9f9f7;
+        --surface: #fcfcfb;
+        --ink: #0b0b0b;
+        --ink-2: #52514e;
+        --line: rgba(11, 11, 11, 0.1);
+        --accent: #2a78d6;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0d0d0d;
+          --surface: #1a1a19;
+          --ink: #f0efec;
+          --ink-2: #c3c2b7;
+          --line: rgba(255, 255, 255, 0.1);
+          --accent: #3987e5;
+        }
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          16px/1.6 system-ui,
+          -apple-system,
+          'Segoe UI',
+          sans-serif;
+      }
+      main {
+        max-width: 420px;
+        margin: 24px;
+        padding: 28px;
+        text-align: center;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+      }
+      h1 {
+        font-size: 20px;
+        margin: 16px 0 6px;
+      }
+      p {
+        color: var(--ink-2);
+        margin: 0 0 18px;
+      }
+      a.button {
+        display: inline-block;
+        padding: 10px 18px;
+        border-radius: 999px;
+        background: var(--accent);
+        color: #fff;
+        text-decoration: none;
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <svg width="40" height="40" viewBox="0 0 32 32" aria-hidden="true">
+        <rect width="32" height="32" rx="9" fill="#0d0d0d" />
+        <path
+          d="M7 18.5c2.6-3.4 5.4-3.4 8 0s5.4 3.4 8 0"
+          stroke="#3987e5"
+          stroke-width="2.6"
+          fill="none"
+          stroke-linecap="round"
+        />
+        <path
+          d="M7 12.5c2.6-3.4 5.4-3.4 8 0s5.4 3.4 8 0"
+          stroke="#f0efec"
+          stroke-opacity=".55"
+          stroke-width="2.6"
+          fill="none"
+          stroke-linecap="round"
+        />
+      </svg>
+      <h1>Volviendo a Caudal…</h1>
+      <p>
+        Tu banco ha respondido. Si no vuelves automáticamente, comprueba que Caudal está abierto en este
+        ordenador.
+      </p>
+      <a id="continue" class="button" href="http://localhost:3000/accounts">Continuar en Caudal</a>
+    </main>
+    <script>
+      (function () {
+        var target = 'http://localhost:3000/accounts/connect/callback';
+        var allowed = ['code', 'state', 'error', 'error_description'];
+        var incoming = new URLSearchParams(window.location.search);
+        var outgoing = new URLSearchParams();
+        allowed.forEach(function (key) {
+          var value = incoming.get(key);
+          if (value !== null) outgoing.set(key, value.slice(0, 2048));
+        });
+        if (!outgoing.has('code') && !outgoing.has('error')) return;
+        var url = target + '?' + outgoing.toString();
+        document.getElementById('continue').href = url;
+        window.location.replace(url);
+      })();
+    </script>
+  </body>
+</html>
