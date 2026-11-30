@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Política de privacidad · Caudal</title>
+    <meta name="description" content="Política de privacidad de Caudal, aplicación personal de finanzas." />
+    <meta name="robots" content="noindex" />
+    <style>
+      :root {
+        --bg: #f9f9f7;
+        --surface: #fcfcfb;
+        --ink: #0b0b0b;
+        --ink-2: #52514e;
+        --line: rgba(11, 11, 11, 0.1);
+        --accent: #256abf;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0d0d0d;
+          --surface: #1a1a19;
+          --ink: #f0efec;
+          --ink-2: #c3c2b7;
+          --line: rgba(255, 255, 255, 0.1);
+          --accent: #5598e7;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          16px/1.65 system-ui,
+          -apple-system,
+          'Segoe UI',
+          sans-serif;
+      }
+      main {
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 48px 20px 64px;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 28px;
+      }
+      header span {
+        font-weight: 600;
+        font-size: 18px;
+        letter-spacing: -0.01em;
+      }
+      h1 {
+        font-size: 32px;
+        line-height: 1.2;
+        letter-spacing: -0.02em;
+        margin: 0 0 6px;
+      }
+      h2 {
+        font-size: 19px;
+        margin: 32px 0 8px;
+        letter-spacing: -0.01em;
+      }
+      p,
+      li {
+        color: var(--ink-2);
+      }
+      .meta {
+        color: var(--ink-2);
+        font-size: 14px;
+        margin-bottom: 28px;
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 20px 22px;
+      }
+      a {
+        color: var(--accent);
+      }
+      footer {
+        margin-top: 40px;
+        font-size: 14px;
+        color: var(--ink-2);
+        border-top: 1px solid var(--line);
+        padding-top: 16px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="9" fill="#0d0d0d" />
+          <path
+            d="M7 18.5c2.6-3.4 5.4-3.4 8 0s5.4 3.4 8 0"
+            stroke="#3987e5"
+            stroke-width="2.6"
+            fill="none"
+            stroke-linecap="round"
+          />
+          <path
+            d="M7 12.5c2.6-3.4 5.4-3.4 8 0s5.4 3.4 8 0"
+            stroke="#f0efec"
+            stroke-opacity=".55"
+            stroke-width="2.6"
+            fill="none"
+            stroke-linecap="round"
+          />
+        </svg>
+        <span>Caudal</span>
+      </header>
+
+      <h1>Política de privacidad</h1>
+      <p class="meta">Última actualización: 30 de noviembre de 2026</p>
+
+      <div class="card">
+        <p>
+          <strong>Caudal</strong> es una aplicación de finanzas personales
+          <strong>de uso estrictamente personal</strong>
+          y autoalojada: se ejecuta en los equipos de su propietario, que es también su único usuario. No es
+          un servicio ofrecido a terceros.
+        </p>
+      </div>
+
+      <h2>1. Qué datos se tratan</h2>
+      <ul>
+        <li>
+          Información de las cuentas bancarias del propio usuario: nombre de la cuenta, IBAN (que se guarda
+          enmascarado), saldos y movimientos.
+        </li>
+        <li>
+          Datos de inversiones y objetivos que el propio usuario introduce o importa (posiciones,
+          aportaciones, nómina).
+        </li>
+        <li>
+          Cotizaciones públicas de mercado (bolsa, criptoactivos y tipos de cambio), que no son datos
+          personales.
+        </li>
+      </ul>
+
+      <h2>2. Cómo se obtienen</h2>
+      <p>
+        Los datos bancarios se obtienen mediante <strong>Open Banking (PSD2)</strong> a través de Enable
+        Banking, con el <strong>consentimiento expreso del titular</strong>, que lo concede en la web de su
+        propio banco. El acceso es <strong>de solo lectura</strong>: Caudal no puede iniciar pagos ni
+        transferencias. Enable Banking trata los datos conforme a su propia
+        <a href="https://enablebanking.com/privacy">política de privacidad</a>.
+      </p>
+
+      <h2>3. Para qué se usan</h2>
+      <p>
+        Únicamente para mostrar al propio usuario su patrimonio, su flujo de caja y el progreso de sus
+        objetivos. No se usan para publicidad ni para elaborar perfiles, y no se venden ni se ceden a nadie.
+      </p>
+
+      <h2>4. Base legal</h2>
+      <p>
+        El consentimiento del titular de las cuentas (PSD2). Al tratarse de una actividad exclusivamente
+        personal y doméstica, el uso de Caudal queda fuera del ámbito del RGPD conforme a su artículo 2.2.c;
+        aun así, la aplicación sigue sus principios de minimización y seguridad.
+      </p>
+
+      <h2>5. Dónde se guardan y cómo se protegen</h2>
+      <ul>
+        <li>
+          En una base de datos local en el equipo del usuario. No hay servidores de terceros que almacenen los
+          datos.
+        </li>
+        <li>Las sesiones de acceso al banco y las credenciales se guardan cifradas (AES-256-GCM).</li>
+        <li>
+          La aplicación solo es accesible en la red privada del usuario y protegida mediante token de acceso.
+        </li>
+      </ul>
+
+      <h2>6. Conservación y revocación</h2>
+      <p>
+        El consentimiento bancario caduca como máximo a los 180 días y puede revocarse en cualquier momento
+        desde Caudal (opción «Desconectar») o desde el propio banco. Los datos se conservan mientras el
+        usuario mantenga la aplicación y se eliminan por completo borrando su base de datos local.
+      </p>
+
+      <h2>7. Derechos</h2>
+      <p>
+        El usuario controla directamente todos sus datos: puede consultarlos, exportarlos, rectificarlos o
+        eliminarlos en cualquier momento.
+      </p>
+
+      <h2>8. Contacto</h2>
+      <p>
+        Para cualquier cuestión sobre privacidad, el responsable puede ser contactado a través del correo de
+        protección de datos facilitado en el registro de la aplicación en Enable Banking.
+      </p>
+
+      <footer>Caudal · <a href="terminos.html">Condiciones de uso</a></footer>
+    </main>
+  </body>
+</html>

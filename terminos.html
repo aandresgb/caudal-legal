@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Condiciones de uso · Caudal</title>
+    <meta name="description" content="Condiciones de uso de Caudal, aplicación personal de finanzas." />
+    <meta name="robots" content="noindex" />
+    <style>
+      :root {
+        --bg: #f9f9f7;
+        --surface: #fcfcfb;
+        --ink: #0b0b0b;
+        --ink-2: #52514e;
+        --line: rgba(11, 11, 11, 0.1);
+        --accent: #256abf;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0d0d0d;
+          --surface: #1a1a19;
+          --ink: #f0efec;
+          --ink-2: #c3c2b7;
+          --line: rgba(255, 255, 255, 0.1);
+          --accent: #5598e7;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          16px/1.65 system-ui,
+          -apple-system,
+          'Segoe UI',
+          sans-serif;
+      }
+      main {
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 48px 20px 64px;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 28px;
+      }
+      header span {
+        font-weight: 600;
+        font-size: 18px;
+        letter-spacing: -0.01em;
+      }
+      h1 {
+        font-size: 32px;
+        line-height: 1.2;
+        letter-spacing: -0.02em;
+        margin: 0 0 6px;
+      }
+      h2 {
+        font-size: 19px;
+        margin: 32px 0 8px;
+        letter-spacing: -0.01em;
+      }
+      p,
+      li {
+        color: var(--ink-2);
+      }
+      .meta {
+        color: var(--ink-2);
+        font-size: 14px;
+        margin-bottom: 28px;
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 20px 22px;
+      }
+      a {
+        color: var(--accent);
+      }
+      footer {
+        margin-top: 40px;
+        font-size: 14px;
+        color: var(--ink-2);
+        border-top: 1px solid var(--line);
+        padding-top: 16px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="9" fill="#0d0d0d" />
+          <path
+            d="M7 18.5c2.6-3.4 5.4-3.4 8 0s5.4 3.4 8 0"
+            stroke="#3987e5"
+            stroke-width="2.6"
+            fill="none"
+            stroke-linecap="round"
+          />
+          <path
+            d="M7 12.5c2.6-3.4 5.4-3.4 8 0s5.4 3.4 8 0"
+            stroke="#f0efec"
+            stroke-opacity=".55"
+            stroke-width="2.6"
+            fill="none"
+            stroke-linecap="round"
+          />
+        </svg>
+        <span>Caudal</span>
+      </header>
+
+      <h1>Condiciones de uso</h1>
+      <p class="meta">Última actualización: 30 de noviembre de 2026</p>
+
+      <div class="card">
+        <p>
+          <strong>Caudal</strong> es una aplicación de finanzas personales autoalojada y de uso exclusivo de
+          su propietario. Estas condiciones describen qué hace la aplicación y cuáles son sus límites.
+        </p>
+      </div>
+
+      <h2>1. Qué hace Caudal</h2>
+      <p>
+        Muestra en un único panel el patrimonio del usuario: cuentas bancarias, inversiones, criptoactivos,
+        deudas, ingresos y objetivos de ahorro, con datos que el propio usuario conecta o introduce.
+      </p>
+
+      <h2>2. Acceso bancario de solo lectura</h2>
+      <p>
+        La conexión con los bancos se realiza mediante Open Banking (PSD2) a través de Enable Banking y
+        requiere el consentimiento expreso del titular en la web de su banco. Caudal solo solicita acceso a la
+        información de las cuentas:
+        <strong>no puede ordenar pagos, transferencias ni ninguna otra operación</strong>. El consentimiento
+        caduca como máximo a los 180 días y puede revocarse en cualquier momento.
+      </p>
+
+      <h2>3. Uso personal</h2>
+      <p>
+        La aplicación está destinada exclusivamente a su propietario, que la ejecuta en sus propios equipos.
+        No se ofrece como servicio a terceros ni se comercializa.
+      </p>
+
+      <h2>4. Información, no asesoramiento</h2>
+      <p>
+        Los importes, cotizaciones, proyecciones y simulaciones son orientativos y pueden tener retrasos o
+        errores de los proveedores de datos. Nada de lo que muestra Caudal constituye asesoramiento
+        financiero, fiscal ni de inversión.
+      </p>
+
+      <h2>5. Responsabilidad del usuario</h2>
+      <p>
+        El usuario es responsable de custodiar sus equipos, sus credenciales y las claves de la aplicación, y
+        de no exponerla públicamente en Internet. La aplicación se proporciona «tal cual», sin garantías de
+        disponibilidad ni de exactitud.
+      </p>
+
+      <h2>6. Privacidad</h2>
+      <p>
+        El tratamiento de los datos se describe en la <a href="privacidad.html">política de privacidad</a>.
+      </p>
+
+      <h2>7. Legislación aplicable</h2>
+      <p>Estas condiciones se rigen por la legislación española y de la Unión Europea.</p>
+
+      <footer>Caudal · <a href="privacidad.html">Política de privacidad</a></footer>
+    </main>
+  </body>
+</html>
