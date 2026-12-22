@@ -4,25 +4,28 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Condiciones de uso · Caudal</title>
-    <meta name="description" content="Condiciones de uso de Caudal, aplicación personal de finanzas." />
+    <meta name="description" content="Qué hace Caudal y cuáles son sus límites." />
     <meta name="robots" content="noindex" />
     <style>
       :root {
-        --bg: #f9f9f7;
-        --surface: #fcfcfb;
-        --ink: #0b0b0b;
-        --ink-2: #52514e;
-        --line: rgba(11, 11, 11, 0.1);
-        --accent: #256abf;
+        color-scheme: light dark;
+        --bg: #f6f7f9;
+        --surface: #ffffff;
+        --ink: #101828;
+        --ink-2: #475467;
+        --line: rgba(16, 24, 40, 0.1);
+        --accent: #2459e0;
+        --accent-soft: #eef3ff;
       }
       @media (prefers-color-scheme: dark) {
         :root {
-          --bg: #0d0d0d;
-          --surface: #1a1a19;
-          --ink: #f0efec;
-          --ink-2: #c3c2b7;
+          --bg: #0a0b0e;
+          --surface: #111318;
+          --ink: #f2f4f7;
+          --ink-2: #b7bfcc;
           --line: rgba(255, 255, 255, 0.1);
-          --accent: #5598e7;
+          --accent: #84a9ff;
+          --accent-soft: rgba(57, 135, 229, 0.13);
         }
       }
       * {
@@ -62,12 +65,23 @@
       }
       h2 {
         font-size: 19px;
-        margin: 32px 0 8px;
+        margin: 36px 0 8px;
         letter-spacing: -0.01em;
       }
       p,
-      li {
+      li,
+      dd {
         color: var(--ink-2);
+      }
+      ul {
+        padding-left: 22px;
+      }
+      li {
+        margin: 6px 0;
+      }
+      strong {
+        color: var(--ink);
+        font-weight: 600;
       }
       .meta {
         color: var(--ink-2);
@@ -75,10 +89,33 @@
         margin-bottom: 28px;
       }
       .card {
+        background: var(--accent-soft);
+        border-radius: 16px;
+        padding: 6px 22px;
+      }
+      dl {
+        margin: 16px 0;
         background: var(--surface);
         border: 1px solid var(--line);
         border-radius: 16px;
-        padding: 20px 22px;
+        padding: 4px 22px;
+      }
+      dl div {
+        padding: 14px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      dl div:last-child {
+        border-bottom: 0;
+      }
+      dt {
+        font-weight: 600;
+      }
+      dt span {
+        font-weight: 400;
+        color: var(--ink-2);
+      }
+      dd {
+        margin: 2px 0 0;
       }
       a {
         color: var(--accent);
@@ -96,77 +133,81 @@
     <main>
       <header>
         <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
-          <rect width="32" height="32" rx="9" fill="#0d0d0d" />
-          <path
-            d="M7 18.5c2.6-3.4 5.4-3.4 8 0s5.4 3.4 8 0"
-            stroke="#3987e5"
-            stroke-width="2.6"
-            fill="none"
-            stroke-linecap="round"
-          />
-          <path
-            d="M7 12.5c2.6-3.4 5.4-3.4 8 0s5.4 3.4 8 0"
-            stroke="#f0efec"
-            stroke-opacity=".55"
-            stroke-width="2.6"
-            fill="none"
-            stroke-linecap="round"
-          />
+          <defs>
+            <linearGradient id="caudal" x1="0" y1="0" x2="1" y2="1">
+              <stop stop-color="#3b82f6" />
+              <stop offset="1" stop-color="#4338ca" />
+            </linearGradient>
+          </defs>
+          <rect width="32" height="32" rx="9" fill="url(#caudal)" />
+          <g transform="translate(1 0.5)" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round">
+            <path d="M7 18.5c2.6-3.4 5.4-3.4 8 0s5.4 3.4 8 0" />
+            <path d="M7 12.5c2.6-3.4 5.4-3.4 8 0s5.4 3.4 8 0" stroke-opacity="0.5" />
+          </g>
         </svg>
         <span>Caudal</span>
       </header>
 
       <h1>Condiciones de uso</h1>
-      <p class="meta">Última actualización: 30 de noviembre de 2026</p>
+      <p class="meta">Última actualización: 22 de diciembre de 2026</p>
 
       <div class="card">
         <p>
-          <strong>Caudal</strong> es una aplicación de finanzas personales autoalojada y de uso exclusivo de
-          su propietario. Estas condiciones describen qué hace la aplicación y cuáles son sus límites.
+          <strong>Caudal</strong> es una aplicación de finanzas personales de <strong>uso privado</strong>.
+          Estas condiciones explican qué hace y cuáles son sus límites.
         </p>
       </div>
 
       <h2>1. Qué hace Caudal</h2>
       <p>
-        Muestra en un único panel el patrimonio del usuario: cuentas bancarias, inversiones, criptoactivos,
-        deudas, ingresos y objetivos de ahorro, con datos que el propio usuario conecta o introduce.
+        Reúne en un solo sitio tu patrimonio: cuentas bancarias, inversiones, criptoactivos, deudas, ingresos
+        y objetivos de ahorro, con los datos que tú conectas o añades.
       </p>
 
-      <h2>2. Acceso bancario de solo lectura</h2>
+      <h2>2. Solo lectura</h2>
       <p>
-        La conexión con los bancos se realiza mediante Open Banking (PSD2) a través de Enable Banking y
-        requiere el consentimiento expreso del titular en la web de su banco. Caudal solo solicita acceso a la
-        información de las cuentas:
-        <strong>no puede ordenar pagos, transferencias ni ninguna otra operación</strong>. El consentimiento
-        caduca como máximo a los 180 días y puede revocarse en cualquier momento.
+        Los bancos se conectan mediante Open Banking (PSD2) a través de Enable Banking, con el permiso que das
+        en la web de tu banco. Los brókeres, a través de SnapTrade, con una clave de solo lectura o leyendo tu
+        propia sesión.
+        <strong>Caudal no puede ordenar pagos, transferencias, compras ni ventas.</strong> El permiso del
+        banco caduca como máximo a los 180 días y puedes retirarlo cuando quieras.
       </p>
 
-      <h2>3. Uso personal</h2>
+      <h2>3. Quién puede usarla</h2>
       <p>
-        La aplicación está destinada exclusivamente a su propietario, que la ejecuta en sus propios equipos.
-        No se ofrece como servicio a terceros ni se comercializa.
+        La persona responsable de Caudal y aquellas a las que da acceso. Cada una entra con su propio usuario,
+        conecta solo cuentas de las que es titular y ve únicamente sus datos. No se vende ni está abierta al
+        público.
       </p>
 
       <h2>4. Información, no asesoramiento</h2>
       <p>
-        Los importes, cotizaciones, proyecciones y simulaciones son orientativos y pueden tener retrasos o
-        errores de los proveedores de datos. Nada de lo que muestra Caudal constituye asesoramiento
-        financiero, fiscal ni de inversión.
+        Los importes, cotizaciones, previsiones y simulaciones son orientativos y pueden llegar con retraso o
+        con errores de quien los facilita. Tampoco las respuestas del asistente ni las propuestas del asesor
+        de objetivos, que genera una inteligencia artificial y pueden equivocarse, son asesoramiento
+        financiero, fiscal ni de inversión. Antes de tomar una decisión importante, compruébala con tu banco o
+        con un profesional.
       </p>
 
-      <h2>5. Responsabilidad del usuario</h2>
+      <h2>5. Lo que te corresponde a ti</h2>
+      <ul>
+        <li>Guardar bien tu contraseña y proteger los dispositivos desde los que entras.</li>
+        <li>No compartir tu acceso con nadie.</li>
+        <li>
+          Avisar al responsable si pierdes un dispositivo o crees que alguien ha entrado con tu usuario.
+        </li>
+      </ul>
+
+      <h2>6. Disponibilidad</h2>
       <p>
-        El usuario es responsable de custodiar sus equipos, sus credenciales y las claves de la aplicación, y
-        de no exponerla públicamente en Internet. La aplicación se proporciona «tal cual», sin garantías de
-        disponibilidad ni de exactitud.
+        Caudal se ofrece «tal cual», sin coste y sin garantía de que funcione siempre o de que cada dato sea
+        exacto. Depende de servicios de otras empresas, que pueden cambiar o dejar de funcionar.
       </p>
 
-      <h2>6. Privacidad</h2>
-      <p>
-        El tratamiento de los datos se describe en la <a href="privacidad.html">política de privacidad</a>.
-      </p>
+      <h2>7. Privacidad</h2>
+      <p>Cómo se tratan tus datos se explica en la <a href="privacidad.html">política de privacidad</a>.</p>
 
-      <h2>7. Legislación aplicable</h2>
+      <h2>8. Ley aplicable</h2>
       <p>Estas condiciones se rigen por la legislación española y de la Unión Europea.</p>
 
       <footer>Caudal · <a href="privacidad.html">Política de privacidad</a></footer>

@@ -4,25 +4,28 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Política de privacidad · Caudal</title>
-    <meta name="description" content="Política de privacidad de Caudal, aplicación personal de finanzas." />
+    <meta name="description" content="Qué datos guarda Caudal, para qué los usa y cómo los protege." />
     <meta name="robots" content="noindex" />
     <style>
       :root {
-        --bg: #f9f9f7;
-        --surface: #fcfcfb;
-        --ink: #0b0b0b;
-        --ink-2: #52514e;
-        --line: rgba(11, 11, 11, 0.1);
-        --accent: #256abf;
+        color-scheme: light dark;
+        --bg: #f6f7f9;
+        --surface: #ffffff;
+        --ink: #101828;
+        --ink-2: #475467;
+        --line: rgba(16, 24, 40, 0.1);
+        --accent: #2459e0;
+        --accent-soft: #eef3ff;
       }
       @media (prefers-color-scheme: dark) {
         :root {
-          --bg: #0d0d0d;
-          --surface: #1a1a19;
-          --ink: #f0efec;
-          --ink-2: #c3c2b7;
+          --bg: #0a0b0e;
+          --surface: #111318;
+          --ink: #f2f4f7;
+          --ink-2: #b7bfcc;
           --line: rgba(255, 255, 255, 0.1);
-          --accent: #5598e7;
+          --accent: #84a9ff;
+          --accent-soft: rgba(57, 135, 229, 0.13);
         }
       }
       * {
@@ -62,12 +65,23 @@
       }
       h2 {
         font-size: 19px;
-        margin: 32px 0 8px;
+        margin: 36px 0 8px;
         letter-spacing: -0.01em;
       }
       p,
-      li {
+      li,
+      dd {
         color: var(--ink-2);
+      }
+      ul {
+        padding-left: 22px;
+      }
+      li {
+        margin: 6px 0;
+      }
+      strong {
+        color: var(--ink);
+        font-weight: 600;
       }
       .meta {
         color: var(--ink-2);
@@ -75,10 +89,33 @@
         margin-bottom: 28px;
       }
       .card {
+        background: var(--accent-soft);
+        border-radius: 16px;
+        padding: 6px 22px;
+      }
+      dl {
+        margin: 16px 0;
         background: var(--surface);
         border: 1px solid var(--line);
         border-radius: 16px;
-        padding: 20px 22px;
+        padding: 4px 22px;
+      }
+      dl div {
+        padding: 14px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      dl div:last-child {
+        border-bottom: 0;
+      }
+      dt {
+        font-weight: 600;
+      }
+      dt span {
+        font-weight: 400;
+        color: var(--ink-2);
+      }
+      dd {
+        margin: 2px 0 0;
       }
       a {
         color: var(--accent);
@@ -96,105 +133,160 @@
     <main>
       <header>
         <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
-          <rect width="32" height="32" rx="9" fill="#0d0d0d" />
-          <path
-            d="M7 18.5c2.6-3.4 5.4-3.4 8 0s5.4 3.4 8 0"
-            stroke="#3987e5"
-            stroke-width="2.6"
-            fill="none"
-            stroke-linecap="round"
-          />
-          <path
-            d="M7 12.5c2.6-3.4 5.4-3.4 8 0s5.4 3.4 8 0"
-            stroke="#f0efec"
-            stroke-opacity=".55"
-            stroke-width="2.6"
-            fill="none"
-            stroke-linecap="round"
-          />
+          <defs>
+            <linearGradient id="caudal" x1="0" y1="0" x2="1" y2="1">
+              <stop stop-color="#3b82f6" />
+              <stop offset="1" stop-color="#4338ca" />
+            </linearGradient>
+          </defs>
+          <rect width="32" height="32" rx="9" fill="url(#caudal)" />
+          <g transform="translate(1 0.5)" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round">
+            <path d="M7 18.5c2.6-3.4 5.4-3.4 8 0s5.4 3.4 8 0" />
+            <path d="M7 12.5c2.6-3.4 5.4-3.4 8 0s5.4 3.4 8 0" stroke-opacity="0.5" />
+          </g>
         </svg>
         <span>Caudal</span>
       </header>
 
       <h1>Política de privacidad</h1>
-      <p class="meta">Última actualización: 30 de noviembre de 2026</p>
+      <p class="meta">Última actualización: 22 de diciembre de 2026</p>
 
       <div class="card">
         <p>
-          <strong>Caudal</strong> es una aplicación de finanzas personales
-          <strong>de uso estrictamente personal</strong>
-          y autoalojada: se ejecuta en los equipos de su propietario, que es también su único usuario. No es
-          un servicio ofrecido a terceros.
+          <strong>Caudal</strong> es una aplicación de finanzas personales de <strong>uso privado</strong>.
+          Funciona en un servidor propio al que solo llegan las personas y los dispositivos que autoriza su
+          responsable. No se vende, no lleva publicidad y no está abierta al público.
         </p>
+        <p><strong>Solo lee tus cuentas:</strong> no puede mover dinero, pagar ni comprar o vender nada.</p>
       </div>
 
-      <h2>1. Qué datos se tratan</h2>
+      <h2>1. Qué datos guarda</h2>
       <ul>
         <li>
-          Información de las cuentas bancarias del propio usuario: nombre de la cuenta, IBAN (que se guarda
-          enmascarado), saldos y movimientos.
+          <strong>Tu acceso:</strong> nombre, correo electrónico y contraseña. La contraseña se guarda de
+          forma que nadie puede leerla.
         </li>
         <li>
-          Datos de inversiones y objetivos que el propio usuario introduce o importa (posiciones,
-          aportaciones, nómina).
+          <strong>Tus bancos:</strong> nombre de cada cuenta, IBAN (solo sus primeras y últimas cifras),
+          saldos y movimientos.
         </li>
         <li>
-          Cotizaciones públicas de mercado (bolsa, criptoactivos y tipos de cambio), que no son datos
-          personales.
+          <strong>Tus inversiones:</strong> qué tienes, cuánto, a qué precio lo compraste y cuánto vale.
         </li>
+        <li><strong>Lo que tú añades:</strong> nóminas, objetivos, viajes, pagos que se repiten y notas.</li>
+        <li><strong>Tus conversaciones con el asistente</strong>, si lo usas. Puedes borrarlas una a una.</li>
       </ul>
 
-      <h2>2. Cómo se obtienen</h2>
-      <p>
-        Los datos bancarios se obtienen mediante <strong>Open Banking (PSD2)</strong> a través de Enable
-        Banking, con el <strong>consentimiento expreso del titular</strong>, que lo concede en la web de su
-        propio banco. El acceso es <strong>de solo lectura</strong>: Caudal no puede iniciar pagos ni
-        transferencias. Enable Banking trata los datos conforme a su propia
-        <a href="https://enablebanking.com/privacy">política de privacidad</a>.
-      </p>
+      <h2>2. De dónde salen</h2>
+      <ul>
+        <li>
+          <strong>De tu banco</strong>, mediante Open Banking (la norma europea PSD2), a través de Enable
+          Banking. Das el permiso en la web de tu propio banco y Caudal no ve tus claves.
+        </li>
+        <li>
+          <strong>De tu bróker o tu cuenta de inversión</strong>, si la conectas: a través de SnapTrade, con
+          una clave de solo lectura (Kraken) o leyendo la sesión que abres tú (MyInvestor y DEGIRO). Caudal
+          nunca guarda esa contraseña.
+        </li>
+        <li><strong>De ti:</strong> lo que escribes y los archivos que importas.</li>
+      </ul>
 
       <h2>3. Para qué se usan</h2>
       <p>
-        Únicamente para mostrar al propio usuario su patrimonio, su flujo de caja y el progreso de sus
-        objetivos. No se usan para publicidad ni para elaborar perfiles, y no se venden ni se ceden a nadie.
+        Solo para enseñarte tu patrimonio, tus gastos, la previsión de tu saldo y el progreso de tus
+        objetivos. No se usan para publicidad ni para elaborar perfiles comerciales, y no se venden ni se
+        ceden a nadie.
       </p>
 
-      <h2>4. Base legal</h2>
-      <p>
-        El consentimiento del titular de las cuentas (PSD2). Al tratarse de una actividad exclusivamente
-        personal y doméstica, el uso de Caudal queda fuera del ámbito del RGPD conforme a su artículo 2.2.c;
-        aun así, la aplicación sigue sus principios de minimización y seguridad.
-      </p>
+      <h2>4. Qué servicios intervienen</h2>
+      <p>Caudal se apoya en estos servicios. Cada uno recibe únicamente lo que necesita para su función:</p>
+      <dl>
+        <div>
+          <dt>Oracle Cloud <span>· siempre</span></dt>
+          <dd>Aloja el servidor donde están los datos, en su centro de datos de Madrid.</dd>
+        </div>
+        <div>
+          <dt>Tailscale <span>· siempre</span></dt>
+          <dd>
+            Une tus dispositivos con el servidor en una red privada. La conexión va cifrada de extremo a
+            extremo: no puede ver lo que viaja por ella.
+          </dd>
+        </div>
+        <div>
+          <dt>Enable Banking <span>· si conectas un banco</span></dt>
+          <dd>
+            Pide al banco tus saldos y movimientos, con tu permiso. Cuando eres tú quien actualiza, recibe
+            también tu dirección IP y tu navegador, como exigen los bancos. Consulta su
+            <a href="https://enablebanking.com/privacy">política de privacidad</a>.
+          </dd>
+        </div>
+        <div>
+          <dt>SnapTrade <span>· si conectas un bróker</span></dt>
+          <dd>
+            Lee tus posiciones con el permiso que das en su ventana. No recibe tu nombre ni tu correo desde
+            Caudal. Consulta su <a href="https://snaptrade.com/privacy-policy">política de privacidad</a>.
+          </dd>
+        </div>
+        <div>
+          <dt>Anthropic (Claude) <span>· solo si usas el asistente o el asesor de objetivos</span></dt>
+          <dd>
+            El asistente envía tu pregunta y los datos que hacen falta para responderla, sin tu nombre, IBAN,
+            correo ni números de tarjeta. El asesor envía solo un resumen con importes redondeados y lo que le
+            respondes.
+          </dd>
+        </div>
+        <div>
+          <dt>Yahoo Finance, Kraken y el Banco Central Europeo <span>· precios y cambio de divisas</span></dt>
+          <dd>
+            Caudal les pregunta cuánto vale un producto o una divisa. No reciben quién eres ni cuánto tienes.
+          </dd>
+        </div>
+      </dl>
 
       <h2>5. Dónde se guardan y cómo se protegen</h2>
       <ul>
         <li>
-          En una base de datos local en el equipo del usuario. No hay servidores de terceros que almacenen los
-          datos.
+          En el servidor de Caudal, en España. Caudal no está publicado en internet: solo se llega a él desde
+          los dispositivos autorizados y siempre con conexión cifrada (HTTPS).
         </li>
-        <li>Las sesiones de acceso al banco y las credenciales se guardan cifradas (AES-256-GCM).</li>
+        <li>Se entra con usuario y contraseña, y cada persona ve solo sus propios datos.</li>
+        <li>Los permisos y las claves de tus bancos y brókeres se guardan cifrados (AES-256-GCM).</li>
         <li>
-          La aplicación solo es accesible en la red privada del usuario y protegida mediante token de acceso.
+          Cada día se hace una copia de seguridad, que se conserva 14 días en el servidor. El responsable
+          puede guardar copias en su ordenador hasta 60 días.
+        </li>
+        <li>
+          Quien administra el servidor puede, técnicamente, llegar a los datos que contiene. Por eso Caudal
+          solo debe compartirse con personas de confianza.
         </li>
       </ul>
 
-      <h2>6. Conservación y revocación</h2>
-      <p>
-        El consentimiento bancario caduca como máximo a los 180 días y puede revocarse en cualquier momento
-        desde Caudal (opción «Desconectar») o desde el propio banco. Los datos se conservan mientras el
-        usuario mantenga la aplicación y se eliminan por completo borrando su base de datos local.
-      </p>
+      <h2>6. Cuánto tiempo se conservan y cómo se borran</h2>
+      <ul>
+        <li>
+          El permiso de cada banco caduca como máximo a los 180 días. Puedes retirarlo antes desde Caudal
+          («Desconectar») o desde tu banco.
+        </li>
+        <li>Puedes borrar cuentas, objetivos, nóminas, viajes y conversaciones cuando quieras.</li>
+        <li>
+          Si dejas de usar Caudal, su responsable elimina tu usuario y todos tus datos. En las copias de
+          seguridad desaparecen al cumplirse los plazos del punto anterior.
+        </li>
+      </ul>
 
-      <h2>7. Derechos</h2>
+      <h2>7. Tus derechos</h2>
       <p>
-        El usuario controla directamente todos sus datos: puede consultarlos, exportarlos, rectificarlos o
-        eliminarlos en cualquier momento.
+        Puedes ver, corregir, descargar o borrar tus datos, y retirar tu consentimiento en cualquier momento.
+        La base para tratarlos es ese consentimiento. Caudal se usa en un ámbito personal y doméstico, pero
+        sigue los principios del Reglamento General de Protección de Datos: guardar lo justo, protegerlo y
+        dejarte decidir. Si crees que algo no se hace bien, puedes reclamar ante la
+        <a href="https://www.aepd.es">Agencia Española de Protección de Datos</a>.
       </p>
 
       <h2>8. Contacto</h2>
       <p>
-        Para cualquier cuestión sobre privacidad, el responsable puede ser contactado a través del correo de
-        protección de datos facilitado en el registro de la aplicación en Enable Banking.
+        El responsable es la persona que te ha dado acceso a Caudal. También puedes escribirle al correo de
+        protección de datos indicado en el registro de la aplicación en Enable Banking.
       </p>
 
       <footer>Caudal · <a href="terminos.html">Condiciones de uso</a></footer>
