@@ -7,11 +7,12 @@
     <meta name="referrer" content="no-referrer" />
     <title>Volviendo a Caudal…</title>
     <!--
-      Puente HTTPS para Open Banking: Enable Banking solo admite URL de retorno https, y Caudal se
-      ejecuta en local (http://localhost:3000). Esta página reenvía al instante la respuesta del banco
-      a Caudal en este mismo ordenador. Solo pasan code, state, error y error_description, y el destino
-      es fijo (no se puede usar para redirigir a otro sitio). El code caduca en minutos y solo puede
-      canjearlo quien tenga la clave privada de la aplicación.
+      Puente HTTPS para Open Banking: Enable Banking solo vuelve a una dirección https registrada, y cada
+      Caudal está en la suya (tu ordenador o tu servidor). Esta página reenvía al instante la respuesta del
+      banco al Caudal desde el que conectaste, que va dentro de `state`. Solo pasan code, state, error y
+      error_description, y solo hacia direcciones privadas: este ordenador, tu red local o tu red de
+      Tailscale. El code caduca en minutos y solo puede canjearlo quien tenga la clave privada de la
+      aplicación.
     -->
     <style>
       :root {
@@ -71,6 +72,9 @@
         text-decoration: none;
         font-weight: 600;
       }
+      a.button[hidden] {
+        display: none;
+      }
     </style>
   </head>
   <body>
@@ -93,26 +97,78 @@
           stroke-linecap="round"
         />
       </svg>
-      <h1>Volviendo a Caudal…</h1>
-      <p>
-        Tu banco ha respondido. Si no vuelves automáticamente, comprueba que Caudal está abierto en este
-        ordenador.
-      </p>
-      <a id="continue" class="button" href="http://localhost:3000/accounts">Continuar en Caudal</a>
+      <h1 id="title">Conecta tu banco desde Caudal</h1>
+      <p id="help">Por esta página se vuelve a Caudal después de dar permiso en el banco.</p>
+      <a id="continue" class="button" hidden>Continuar en Caudal</a>
     </main>
     <script>
       (function () {
-        var target = 'http://localhost:3000/accounts/connect/callback';
-        var allowed = ['code', 'state', 'error', 'error_description'];
+        // Sin dirección en `state`, Caudal está en este ordenador.
+        var LOCAL = 'http://localhost:3000';
+        var LOCAL_HELP = 'Comprueba que Caudal está abierto en este ordenador y pulsa el botón.';
+
+        function isPrivateIp(host) {
+          var ip = /^(\d+)\.(\d+)\.\d+\.\d+$/.exec(host);
+          if (!ip) return false;
+          var a = Number(ip[1]);
+          var b = Number(ip[2]);
+          return (
+            a === 10 ||
+            a === 127 ||
+            (a === 192 && b === 168) ||
+            (a === 172 && b >= 16 && b <= 31) ||
+            (a === 100 && b >= 64 && b <= 127)
+          );
+        }
+
+        // Caudal pone su dirección detrás de un punto: «<aleatorio>.<dirección en base64url>».
+        function destination(state) {
+          var encoded = (state || '').split('.')[1];
+          if (!encoded) return { origin: LOCAL, help: LOCAL_HELP };
+          var url;
+          try {
+            url = new URL(atob(encoded.replace(/-/g, '+').replace(/_/g, '/')));
+          } catch (error) {
+            return null;
+          }
+          if (url.protocol === 'https:' && /\.ts\.net$/.test(url.hostname)) {
+            return {
+              origin: url.origin,
+              help: 'Comprueba que Tailscale está encendido en este dispositivo y pulsa el botón.',
+            };
+          }
+          if (url.protocol !== 'http:' && url.protocol !== 'https:') return null;
+          if (url.hostname === 'localhost') return { origin: url.origin, help: LOCAL_HELP };
+          if (!isPrivateIp(url.hostname)) return null;
+          return {
+            origin: url.origin,
+            help: 'Comprueba que estás en la misma red que Caudal y pulsa el botón.',
+          };
+        }
+
         var incoming = new URLSearchParams(window.location.search);
         var outgoing = new URLSearchParams();
-        allowed.forEach(function (key) {
+        ['code', 'state', 'error', 'error_description'].forEach(function (key) {
           var value = incoming.get(key);
           if (value !== null) outgoing.set(key, value.slice(0, 2048));
         });
         if (!outgoing.has('code') && !outgoing.has('error')) return;
-        var url = target + '?' + outgoing.toString();
-        document.getElementById('continue').href = url;
+
+        var title = document.getElementById('title');
+        var help = document.getElementById('help');
+        var target = destination(outgoing.get('state'));
+        if (!target) {
+          title.textContent = 'No reconozco esa dirección';
+          help.textContent =
+            'Esta respuesta no va dirigida a un Caudal. Vuelve a conectar el banco desde Caudal.';
+          return;
+        }
+        var url = target.origin + '/accounts/connect/callback?' + outgoing.toString();
+        var link = document.getElementById('continue');
+        title.textContent = 'Volviendo a Caudal…';
+        help.textContent = 'Tu banco ha respondido. ¿No vuelves solo? ' + target.help;
+        link.href = url;
+        link.hidden = false;
         window.location.replace(url);
       })();
     </script>
